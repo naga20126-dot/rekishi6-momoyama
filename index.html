@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Chosen Palette: Energetic & Warm (Background: bg-yellow-50, Content: bg-white, Accent: text-red-700, text-indigo-800) -->
+    <!-- 目的: 各文化を当時の「トレンド」「主役の熱狂」としてドラマチックに表現し、視覚的な楽しさ（アイコン、派手なシャドウ）を加える。 -->
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本文化史ポップアップミュージアム</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #FFFBF0; /* bg-yellow-50 */
+        }
+        /* 見出しに少し遊びのあるフォントを使うための工夫（Noto Sans JPのBold/Blackで強調） */
+        .dramatic-heading {
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+        .era-tab {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .era-tab.active {
+            border-bottom-color: #B91C1C; /* border-red-700 */
+            color: #B91C1C; /* text-red-700 */
+            font-weight: 900;
+            transform: scale(1.05);
+        }
+        .content-panel {
+            display: none; 
+            animation: fadeIn 0.5s ease-out;
+        }
+        .content-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-glow {
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .card-glow:hover {
+            box-shadow: 0 20px 25px -5px rgba(255, 165, 0, 0.2), 0 8px 10px -6px rgba(255, 140, 0, 0.1);
+            transform: translateY(-3px);
+        }
+        .list-disc-jp li {
+            list-style: disc inside;
+        }
+        /* アイコンの色を設定 */
+        .icon-momoyama { color: #F59E0B; } /* Amber */
+        .icon-kanei { color: #3B82F6; } /* Blue */
+        .icon-genroku { color: #10B981; } /* Emerald */
+        .icon-kasei { color: #EC4899; } /* Pink */
+        .icon-bakumatsu { color: #4B5563; } /* Gray */
+
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <div class="container max-w-7xl mx-auto p-4 sm:p-8">
+        
+        <!-- ヘッダー -->
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl md:text-5xl dramatic-heading text-indigo-800">
+                🚀 江戸時代文化史：熱狂のトレンド番付！
+            </h1>
+            <p class="text-xl text-gray-600 mt-3">
+                時代ごとの「主役」「金銭感覚」「SNSバズり」を徹底解説！
+            </p>
+        </header>
+
+        <!-- 時代選択ナビゲーション -->
+        <nav class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-10 border-b-4 border-red-200 pb-4 shadow-inner bg-white rounded-t-xl p-2">
+            <button class="era-tab active text-xl py-3 px-4 font-semibold text-gray-700 hover:text-red-600" data-era="momoyama">
+                桃山（金ピカ）
+            </button>
+            <button class="era-tab text-xl py-3 px-4 font-semibold text-gray-700 hover:text-red-600" data-era="kan-ei">
+                寛永期（武士の美学）
+            </button>
+            <button class="era-tab text-xl py-3 px-4 font-semibold text-gray-700 hover:text-red-600" data-era="genroku">
+                元禄（上方バブル）
+            </button>
+            <button class="era-tab text-xl py-3 px-4 font-semibold text-gray-700 hover:text-red-600" data-era="horeki-tenmei">
+                宝暦・天明（大人の研究）
+            </button>
+            <button class="era-tab text-xl py-3 px-4 font-semibold text-gray-700 hover:text-red-600" data-era="kasei">
+                化政（江戸の娯楽王）
+            </button>
+            <button class="era-tab text-xl py-3 px-4 font-semibold text-gray-700 hover:text-red-600" data-era="bakumatsu">
+                幕末（世直し熱狂）
+            </button>
+        </nav>
+
+        <!-- コンテンツエリア -->
+        <main>
+            <!-- 桃山文化 -->
+            <section id="momoyama-content" class="content-panel active">
+                <div class="bg-white p-6 sm:p-8 rounded-xl card-glow border-t-4 border-amber-500">
+                    <h2 class="text-3xl dramatic-heading text-red-700 mb-6">1. 桃山文化：戦国時代の「最終決戦＆金ピカパーティー」</h2>
+                    <div class="text-lg text-gray-700 mb-6 font-bold bg-amber-50 p-4 rounded-xl border-l-4 border-amber-400">
+                        <p class="font-black text-amber-700 mb-1 flex items-center">
+                            <span class="text-3xl mr-3 icon-momoyama">👑</span>
+                            主役の熱狂度：★★★★★（俺が最強だ！）
+                        </p>
+                        <p>主役は織田信長、豊臣秀吉のような**規格外の権力者**。力の誇示のため、とにかく「**ド派手**」「**デカい**」「**金ピカ**」が正義だった時代の文化です。</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 建築 -->
+                        <div class="border border-amber-200 rounded-lg p-5 bg-amber-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🏯 建築：パワースポットとしての城</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**城の進化**: 天守閣がシンボル化！まさに**権力の「摩天楼」**。</li>
+                                <li>**書院造**: お屋敷は、権威を示すための**究極の格式張ったオフィス**。</li>
+                                <li>**茶室**: 一方で、千利休は「<strong>佗茶</strong>」を完成。静寂の中、武士が心を整える**究極の瞑想空間**。</li>
+                            </ul>
+                        </div>
+                        <!-- 絵画 -->
+                        <div class="border border-red-200 rounded-lg p-5 bg-red-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🎨 絵画：壁一面の「金箔アート」</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**障壁画**: 城の壁やふすまは全て**金ピカ**。狩野永徳（かのう えいとく）は、この時代の**「壁画の帝王」**。</li>
+                                <li>**長谷川等伯**: 永徳と並び立つスーパースター。豪華さの中に深みのある表現を追求しました。</li>
+                            </ul>
+                        </div>
+                        <!-- 南蛮文化 -->
+                        <div class="border border-blue-200 rounded-lg p-5 bg-blue-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🚢 海外の影響：南蛮（異国）との出会い</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**南蛮貿易**: ポルトガルやスペインから、カステラやタバコ、パンなどの**最先端輸入品**が上陸。</li>
+                                <li>**南蛮屏風**: 外国人のファッションや船を描いた、まさに当時の**「海外旅行記」ビジュアル**。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 寛永期の文化 -->
+            <section id="kan-ei-content" class="content-panel">
+                <div class="bg-white p-6 sm:p-8 rounded-xl card-glow border-t-4 border-blue-500">
+                    <h2 class="text-3xl dramatic-heading text-red-700 mb-6">2. 寛永期の文化：初代将軍家光による「幕府ブランドの確立」</h2>
+                    <div class="text-lg text-gray-700 mb-6 font-bold bg-blue-50 p-4 rounded-xl border-l-4 border-blue-400">
+                        <p class="font-black text-blue-700 mb-1 flex items-center">
+                            <span class="text-3xl mr-3 icon-kanei">🛡️</span>
+                            主役の熱狂度：★★★★☆（厳格なルールと美意識）
+                        </p>
+                        <p>幕府の権威が確立し、武士の厳格さと、洗練された**落ち着き**がブレンドされた文化。豪華さと**静かな美学**の二極化が特徴です。</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 建築 -->
+                        <div class="border border-amber-200 rounded-lg p-5 bg-amber-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🏛️ 建築：二つの顔を持つデザイン</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**豪華な霊廟**: 権力を象徴するド派手な「**徳川家康の墓（日光東照宮）**」は、豪華絢爛の極み！</li>
+                                <li>**シンプルな別荘**: <strong>桂離宮</strong>は、自然と調和したミニマルな「**数寄屋造**」。豪華さからの脱却を目指しました。</li>
+                            </ul>
+                        </div>
+                        <!-- 絵画 -->
+                        <div class="border border-red-200 rounded-lg p-5 bg-red-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🖼️ 絵画：幕府公認ブランドとエレガンス</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**幕府お抱え**: <strong>狩野探幽</strong>（かのう たんゆう）は、幕府の**専属デザイナー**として、スタンダードな画風を確立。</li>
+                                <li>**琳派の誕生**: <strong>俵屋宗達</strong>（たわらや そうたつ）が、優雅でデザイン性の高い「<strong>琳派</strong>」を生み出す。後の尾形光琳もここに連なります。</li>
+                            </ul>
+                        </div>
+                        <!-- 学問 -->
+                        <div class="border border-emerald-200 rounded-lg p-5 bg-emerald-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">📚 学問：「武士道」の基礎理論</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**朱子学の国教化**: 中国から伝わった「<strong>朱子学</strong>」が、**武士のエリート教育**の教科書として採用されました。</li>
+                                <li>**林羅山**: 幕府に仕え、徳川家のブレーンとしてこの学問を広めた**初代アカデミック・ボス**。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 元禄文化 -->
+            <section id="genroku-content" class="content-panel">
+                <div class="bg-white p-6 sm:p-8 rounded-xl card-glow border-t-4 border-emerald-500">
+                    <h2 class="text-3xl dramatic-heading text-red-700 mb-6">3. 元禄文化：上方（京都・大阪）発！「最初のポップカルチャー爆発」</h2>
+                    <div class="text-lg text-gray-700 mb-6 font-bold bg-emerald-50 p-4 rounded-xl border-l-4 border-emerald-400">
+                        <p class="font-black text-emerald-700 mb-1 flex items-center">
+                            <span class="text-3xl mr-3 icon-genroku">💰</span>
+                            主役の熱狂度：★★★★☆（金持ち町人の娯楽投資）
+                        </p>
+                        <p>主役は**経済力を持った上方（関西）の町人**。武士のルールに縛られない、人間味あふれる「**ゲスい話**」や「**旅ブーム**」がトレンドでした。</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 文学 -->
+                        <div class="border border-amber-200 rounded-lg p-5 bg-amber-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">📖 文学：ゴシップと旅のエッセイ</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**小説（浮世草子）**: <strong>井原西鶴</strong>（いはら さいかく）は、当時の**ゴシップや金儲け**のリアルを描いた「ベストセラー作家」。</li>
+                                <li>**俳句（俳諧）**: <strong>松尾芭蕉</strong>（まつお ばしょう）は、旅をしながら「わび」「さび」の美を追求。まさに**「旅する禅僧」系インフルエンサー**。</li>
+                            </ul>
+                        </div>
+                        <!-- 芸能 -->
+                        <div class="border border-red-200 rounded-lg p-5 bg-red-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🎭 芸能：人形が演じる「愛と死のメロドラマ」</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**人形浄瑠璃**: <strong>近松門左衛門</strong>（ちかまつ もんざえもん）が脚本を担当。当時の**感動ポルノや社会派ドラマ**を人形に演じさせました。</li>
+                                <li>**歌舞伎**: 大衆に大人気。立役（主役）の<strong>市川団十郎</strong>がスーパースターに。</li>
+                            </ul>
+                        </div>
+                        <!-- 絵画・工芸 -->
+                        <div class="border border-blue-200 rounded-lg p-5 bg-blue-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🖼️ 浮世絵とデザイン：琳派の再ブーム</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**浮世絵**: <strong>菱川師宣</strong>（ひしかわ もろのぶ）が、美人や役者をテーマにした**「グラビア/ブロマイド」版画**を確立。</li>
+                                <li>**琳派**: <strong>尾形光琳</strong>（おがた こうりん）が宗達の優雅なデザインを受け継ぎ、蒔絵（まきえ）などの工芸で**デザイン界を席巻**しました。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 宝暦・天明期の文化 -->
+            <section id="horeki-tenmei-content" class="content-panel">
+                <div class="bg-white p-6 sm:p-8 rounded-xl card-glow border-t-4 border-indigo-500">
+                    <h2 class="text-3xl dramatic-heading text-red-700 mb-6">4. 宝暦・天明期の文化：大人たちの「純粋研究ブーム」</h2>
+                    <div class="text-lg text-gray-700 mb-6 font-bold bg-indigo-50 p-4 rounded-xl border-l-4 border-indigo-400">
+                        <p class="font-black text-indigo-700 mb-1 flex items-center">
+                            <span class="text-3xl mr-3 icon-kanei">🔬</span>
+                            主役の熱狂度：★★★☆☆（知識への飽くなき探求）
+                        </p>
+                        <p>社会の不安が高まる中、人々は「<strong>真実の知識</strong>」を求めました。テーマは「<strong>日本のルーツ（国学）</strong>」と「**海外の科学（蘭学）**」です。</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 洋学（蘭学） -->
+                        <div class="border border-blue-200 rounded-lg p-5 bg-blue-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🩺 蘭学：命をかけた西洋医学翻訳</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**医学革命**: <strong>杉田玄白</strong>、<strong>前野良沢</strong>らが『<strong>解体新書</strong>』を翻訳。**当時の最先端医療**を日本にもたらした大偉業。</li>
+                                <li>**科学**: <strong>平賀源内</strong>は、エレキテル（電気発生装置）などを発明した**「江戸のレオナルド・ダ・ヴィンチ」**。</li>
+                            </ul>
+                        </div>
+                        <!-- 国学 -->
+                        <div class="border border-emerald-200 rounded-lg p-5 bg-emerald-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🇯🇵 国学：日本の「本当の」精神を探る旅</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**モーツァルトに匹敵**: <strong>本居宣長</strong>（もとおり のりなが）は35年もかけて『古事記』を研究し、**『古事記伝』**を完成させました。</li>
+                                <li>**目的**: 中国の影響を受ける前の、**純粋な日本の心**を探求しました。</li>
+                            </ul>
+                        </div>
+                        <!-- 浮世絵 -->
+                        <div class="border border-red-200 rounded-lg p-5 bg-red-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🎨 浮世絵：フルカラー印刷機の誕生</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**錦絵（にしきえ）**: <strong>鈴木春信</strong>（すずき はるのぶ）が、何色も重ねる**多色刷り**を開発！一気にアートが華やかに。</li>
+                                <li>**スター画**: <strong>喜多川歌麿</strong>（美人画）や、謎の天才<strong>東洲斎写楽</strong>（役者絵）が登場し、大衆を熱狂させました。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 化政文化 -->
+            <section id="kasei-content" class="content-panel">
+                <div class="bg-white p-6 sm:p-8 rounded-xl card-glow border-t-4 border-pink-500">
+                    <h2 class="text-3xl dramatic-heading text-red-700 mb-6">5. 化政文化：江戸（東京）発！「笑いと旅のインフルエンサー時代」</h2>
+                    <div class="text-lg text-gray-700 mb-6 font-bold bg-pink-50 p-4 rounded-xl border-l-4 border-pink-400">
+                        <p class="font-black text-pink-700 mb-1 flex items-center">
+                            <span class="text-3xl mr-3 icon-kasei">😂</span>
+                            主役の熱狂度：★★★★★（庶民の笑いと娯楽への執着）
+                        </p>
+                        <p>経済の中心が江戸に移り、**「江戸っ子」の庶民文化**が爆発！テーマは「**お笑い**」「**旅**」「**ファンタジー**」。とにかく手軽な娯楽が求められました。</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 小説 -->
+                        <div class="border border-amber-200 rounded-lg p-5 bg-amber-50 card-glow lg:col-span-2">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">✍️ 小説：爆笑と感動の二大巨頭</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**ギャグ小説（滑稽本）**: <strong>十返舎一九</strong>（じっぺんしゃ いっく）の『東海道中膝栗毛』は、**当時のバカンスコメディの金字塔**。大衆に大ウケしました！</li>
+                                <li>**ファンタジー小説（読本）**: <strong>曲亭馬琴</strong>（きょくてい ばきん）の『南総里見八犬伝』は、**超大作の冒険ファンタジー**。</li>
+                            </ul>
+                        </div>
+                        <!-- 浮世絵 -->
+                        <div class="border border-red-200 rounded-lg p-5 bg-red-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🖼️ 浮世絵：究極の風景写真</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**旅行ポスター**: <strong>葛飾北斎</strong>の『富嶽三十六景』や、<strong>歌川広重</strong>の『東海道五十三次』は、旅への憧れを駆り立てる**「絶景観光ポスター」**そのもの。</li>
+                            </ul>
+                        </div>
+                        <!-- 俳句・教育 -->
+                        <div class="border border-emerald-200 rounded-lg p-5 bg-emerald-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🏫 教育：全国に広がる「学びの場」</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**俳句**: <strong>小林一茶</strong>（こばやし いっさ）は、弱い立場の人や動物にも温かい目を向けた、**庶民派の詩人**。</li>
+                                <li>**寺子屋**: 庶民のための無料の学校「<strong>寺子屋</strong>」が全国に普及し、読み書きができる人が激増しました。</li>
+                            </ul>
+                        </div>
+                        <!-- 学問・事件 -->
+                        <div class="border border-blue-200 rounded-lg p-5 bg-blue-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🚨 幕府の規制と学者の反骨精神</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**蛮社の獄**: 海外の知識を得た蘭学者たちが、幕府を批判したとして捕まる**言論弾圧事件**が発生。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 幕末期の文化 -->
+            <section id="bakumatsu-content" class="content-panel">
+                <div class="bg-white p-6 sm:p-8 rounded-xl card-glow border-t-4 border-gray-500">
+                    <h2 class="text-3xl dramatic-heading text-red-700 mb-6">6. 幕末期の文化：社会激変！「世直し熱狂とカオス」</h2>
+                    <div class="text-lg text-gray-700 mb-6 font-bold bg-gray-100 p-4 rounded-xl border-l-4 border-gray-400">
+                        <p class="font-black text-gray-700 mb-1 flex items-center">
+                            <span class="text-3xl mr-3 icon-bakumatsu">💥</span>
+                            主役の熱狂度：★★★★★★（未来への期待と不安が限界突破）
+                        </p>
+                        <p>黒船来航で社会が大混乱。古い権威が崩れ、「**天皇**」「**外国への敵意**」「**新しい神様**」といった極端なものがトレンドになり、世直しへの熱狂がピークに達しました。</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 思想 -->
+                        <div class="border border-amber-200 rounded-lg p-5 bg-amber-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">⚔️ 思想：倒幕の「炎上」コンテンツ</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**尊王攘夷論**: **「天皇を敬い、外国人を追い出せ！」**という過激なスローガン。これが倒幕運動のエネルギーとなりました。</li>
+                            </ul>
+                        </div>
+                        <!-- 民間信仰 -->
+                        <div class="border border-emerald-200 rounded-lg p-5 bg-emerald-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🙏 新しい救いの神：民衆の心の支え</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**新宗教**: 不安な世の中だからこそ、<strong>天理教</strong>や<strong>金光教</strong>など、新しい教えが庶民の心を掴み、熱狂的な支持を集めました。</li>
+                            </ul>
+                        </div>
+                        <!-- 民衆運動 -->
+                        <div class="border border-red-200 rounded-lg p-5 bg-red-50 card-glow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-3 flex items-center">🎉 大衆行動：ええじゃないか！</h3>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 list-disc-jp">
+                                <li>**世直し乱舞**: 1867年に流行した「<strong>ええじゃないか</strong>」。人々が仮装して街を練り歩く、**お祭り騒ぎに見せかけた社会不安の爆発**。明治維新直前のカオスを象徴しています。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 知識チェッククイズセクション -->
+            <section id="quiz-section" class="mt-12 pt-8 border-t-4 border-red-700">
+                <div class="bg-white p-6 sm:p-8 rounded-xl shadow-2xl border-b-8 border-red-500">
+                    <h2 class="text-3xl dramatic-heading text-indigo-800 mb-6 flex items-center">
+                        🔥 最終チェック！歴史スター名鑑クイズ
+                    </h2>
+                    <p class="text-base text-gray-700 mb-6">
+                        各時代の「スター」と「バズり作品」について、4択問題で実力を試してみよう！
+                    </p>
+                    
+                    <div id="quiz-area">
+                        <p class="text-lg font-black mb-4 text-red-700" id="question-number">問題 1 / 4</p>
+                        <h3 class="text-xl font-bold mb-6" id="question-text"></h3>
+                        
+                        <div id="choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- 選択肢ボタンがここに挿入されます -->
+                        </div>
+
+                        <div id="feedback" class="mt-6 text-center text-lg font-black" style="min-height: 24px;">
+                            <!-- 正誤フィードバックがここに表示されます -->
+                        </div>
+
+                        <button id="next-button" class="mt-6 w-full md:w-auto px-8 py-3 bg-red-600 text-white font-black rounded-lg shadow-xl hover:bg-red-700 disabled:bg-gray-400 disabled:cursor-not-allowed choice-btn transition-all duration-200">
+                            次の問題へ GO!
+                        </button>
+                    </div>
+
+                    <div id="results-area" class="text-center p-8 hidden">
+                        <h3 class="text-4xl dramatic-heading text-indigo-800 mb-4">✨ クイズ完了！あなたの熱狂スコア ✨</h3>
+                        <p class="text-2xl font-black mb-6">スコア: <span id="final-score" class="text-red-600 text-5xl"></span> 点</p>
+                        <button id="restart-button" class="px-10 py-4 bg-amber-500 text-white font-black rounded-lg shadow-xl hover:bg-amber-600 choice-btn transition-all duration-200 transform hover:scale-105">
+                            もう一度歴史の熱狂に浸る
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        // クイズデータはそのまま維持します
+        const quizData = [
+            {
+                question: "桃山文化を代表する豪華絢爛な城郭建築の内部様式は何ですか？",
+                choices: ["数寄屋造", "権現造", "書院造", "寝殿造"],
+                answer: "書院造"
+            },
+            {
+                question: "元禄文化において、俳諧を大成し、『奥の細道』を著した人物は誰ですか？",
+                choices: ["井原西鶴", "近松門左衛門", "松尾芭蕉", "菱川師宣"],
+                answer: "松尾芭蕉"
+            },
+            {
+                question: "宝暦・天明期の文化において、杉田玄白や前野良沢が翻訳・刊行し、日本の医学に大きな影響を与えた書物は何ですか？",
+                choices: ["『蔵志』", "『蘭学階梯』", "『解体新書』", "『本朝通鑑』"],
+                answer: "『解体新書』"
+            },
+            {
+                question: "化政文化期に庶民の旅行ブームを反映し、『東海道中膝栗毛』を著した人物は誰ですか？",
+                choices: ["曲亭馬琴", "式亭三馬", "十返舎一九", "為永春水"],
+                answer: "十返舎一九"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answerSelected = false;
+
+        const tabs = document.querySelectorAll('.era-tab');
+        const panels = document.querySelectorAll('.content-panel');
+        const questionNumberElement = document.getElementById('question-number');
+        const questionTextElement = document.getElementById('question-text');
+        const choicesContainer = document.getElementById('choices-container');
+        const feedbackElement = document.getElementById('feedback');
+        const nextButton = document.getElementById('next-button');
+        const quizArea = document.getElementById('quiz-area');
+        const resultsArea = document.getElementById('results-area');
+        const finalScoreElement = document.getElementById('final-score');
+        const restartButton = document.getElementById('restart-button');
+
+        function showEra(eraId) {
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            const targetPanel = document.getElementById(eraId + '-content');
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            const targetTab = document.querySelector(`.era-tab[data-era="${eraId}"]`);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+        }
+
+        function loadQuestion() {
+            answerSelected = false;
+            nextButton.disabled = true;
+            feedbackElement.textContent = '';
+            choicesContainer.innerHTML = '';
+            
+            if (currentQuestionIndex < quizData.length) {
+                const q = quizData[currentQuestionIndex];
+                questionNumberElement.textContent = `問題 ${currentQuestionIndex + 1} / ${quizData.length}`;
+                questionTextElement.textContent = q.question;
+
+                q.choices.forEach(choice => {
+                    const button = document.createElement('button');
+                    button.textContent = choice;
+                    button.classList.add(
+                        'choice-btn', 
+                        'text-left', 
+                        'p-4', 
+                        'bg-red-100', 
+                        'rounded-lg', 
+                        'shadow-md', 
+                        'hover:bg-red-200',
+                        'font-medium',
+                        'transition-all',
+                        'duration-150',
+                        'transform',
+                        'hover:scale-[1.02]'
+                    );
+                    button.onclick = () => handleAnswer(choice, q.answer, button);
+                    choicesContainer.appendChild(button);
+                });
+            } else {
+                showResults();
+            }
+        }
+
+        function handleAnswer(selectedChoice, correctAnswer, selectedButton) {
+            if (answerSelected) return;
+            answerSelected = true;
+            nextButton.disabled = false;
+
+            const allChoiceButtons = choicesContainer.querySelectorAll('.choice-btn');
+            allChoiceButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-red-200', 'hover:scale-[1.02]');
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.add('bg-green-200', 'border-2', 'border-green-700');
+                } else {
+                    btn.classList.add('bg-gray-100');
+                }
+            });
+
+            if (selectedChoice === correctAnswer) {
+                score++;
+                feedbackElement.textContent = '🎉 大正解！歴史スターの知識をゲット！';
+                feedbackElement.classList.remove('text-red-600');
+                feedbackElement.classList.add('text-green-600');
+                selectedButton.classList.add('bg-green-300', 'ring-4', 'ring-green-400');
+            } else {
+                feedbackElement.textContent = `残念！正解は「${correctAnswer}」でした。もう一度熱狂度をチェック！`;
+                feedbackElement.classList.remove('text-green-600');
+                feedbackElement.classList.add('text-red-600');
+                selectedButton.classList.add('bg-red-300', 'ring-4', 'ring-red-400');
+            }
+        }
+
+        function showResults() {
+            quizArea.classList.add('hidden');
+            resultsArea.classList.remove('hidden');
+            finalScoreElement.textContent = `${score} / ${quizData.length}`;
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            resultsArea.classList.add('hidden');
+            quizArea.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const eraId = this.getAttribute('data-era');
+                    showEra(eraId);
+                });
+            });
+
+            nextButton.addEventListener('click', function() {
+                currentQuestionIndex++;
+                loadQuestion();
+            });
+
+            restartButton.addEventListener('click', resetQuiz);
+
+            showEra('momoyama');
+            loadQuestion(); // クイズの最初の問題をロード
+        });
+    </script>
+
+</body>
+</html>
